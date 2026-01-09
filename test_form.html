@@ -1,0 +1,43 @@
+<!-- test_actual_form.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Actual Form Submission</title>
+</head>
+<body>
+<h1>Testing Actual /notes/create Endpoint</h1>
+
+<h2>Form 1: Direct to notes/create</h2>
+<form action="/Pagelinksphp/notes/create" method="POST" target="_blank">
+  <label>Note Content:</label><br>
+  <textarea name="body" rows="5" cols="50">This is a test note from direct form</textarea><br><br>
+  <input type="submit" value="Submit to /notes/create">
+</form>
+
+<h2>Form 2: Using full URL</h2>
+<form action="http://localhost/Pagelinksphp/notes/create" method="POST" target="_blank">
+  <label>Note Content:</label><br>
+  <textarea name="body" rows="5" cols="50">This is a test note with full URL</textarea><br><br>
+  <input type="submit" value="Submit with full URL">
+</form>
+
+<h2>Form 3: Minimal content</h2>
+<form action="/Pagelinksphp/notes/create" method="POST" target="_blank">
+  <label>Note Content:</label><br>
+  <textarea name="body" rows="3" cols="30">Test</textarea><br><br>
+  <input type="submit" value="Submit minimal">
+</form>
+
+<script>
+  // Add click tracking
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', function(e) {
+      const textarea = this.querySelector('textarea');
+      console.log('Submitting form with content:', textarea.value);
+      console.log('Content length:', textarea.value.length);
+      console.log('Form action:', this.action);
+    });
+  });
+</script>
+</body>
+</html>
